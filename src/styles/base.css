@@ -1,0 +1,876 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #faf8f4;
+  --surface-2: #f2eee5;
+  --chip: #ffffff;
+  --line: #ebe5d9;
+  --line-strong: #dad1c0;
+  --text: #1c1915;
+  --text-2: #5f574c;
+  --accent: #f3d27a;
+  --accent-hover: #edc660;
+  --accent-ink: #3a2410;
+  --accent-deep: #d9a53b;
+  --emph: #6b4423;
+  --focus: #8a5a2b;
+  --idle-num: #968c7d;
+  --shadow: 0 1px 2px rgb(60 40 10 / 4%), 0 10px 30px rgb(60 40 10 / 6%);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --mark-fill: #f3d27a;
+  --mark-ink: #5b3a1a;
+  --mark-loose: #5b3a1a;
+  /* One type scale for every layout. */
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-md: 18px;
+  --fs-lg: 22px;
+  --fs-xl: 28px;
+  --fs-num: 64px;
+  --font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161514;
+    --surface: #1d1c1a;
+    --surface-2: #282622;
+    --chip: #3a3631;
+    --line: #2e2c28;
+    --line-strong: #44403a;
+    --text: #f2eee7;
+    --text-2: #b3aa9d;
+    --accent: #e8c468;
+    --accent-hover: #f0d07f;
+    --accent-ink: #2b1b09;
+    --accent-deep: #f5dc9c;
+    --emph: #f0d48f;
+    --focus: #f0d48f;
+    --idle-num: #6f6a62;
+    --shadow: none;
+    --mark-fill: #e8c468;
+    --mark-ink: #2b1b09;
+    --mark-loose: #e8c468;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* A focused control scrolled into view keeps its focus ring on screen. */
+  scroll-padding-block: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--emph);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 18px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* Header: the mark, the name, at most one line under it, and the other language. */
+
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mark {
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mark .fF {
+  fill: var(--mark-fill);
+}
+
+.mark .sF {
+  stroke: var(--mark-fill);
+}
+
+.mark .fI {
+  fill: var(--mark-ink);
+}
+
+.mark .sI {
+  stroke: var(--mark-ink);
+}
+
+.mark .fL {
+  fill: var(--mark-loose);
+}
+
+.mark .sL {
+  stroke: var(--mark-loose);
+}
+
+.brand-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.tagline {
+  order: 3;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.lang-switch {
+  margin-left: auto;
+  padding: 6px 2px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.lang-switch:hover {
+  color: var(--text);
+}
+
+/* Shown on the Chinese page to browsers that don't ask for Chinese, until closed. */
+.en-hint {
+  display: none;
+}
+
+.en-hint-on .en-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -12px 0 20px;
+  padding: 4px 4px 4px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.en-hint p {
+  margin: 0;
+}
+
+.en-hint-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.en-hint-close:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Layout */
+
+.workspace {
+  display: grid;
+  gap: 16px;
+}
+
+.panel {
+  min-width: 0;
+}
+
+.panel-result {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Input */
+
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.field-label {
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.count {
+  color: var(--text-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.count.over {
+  color: var(--emph);
+  font-weight: 600;
+}
+
+.source {
+  display: block;
+  width: 100%;
+  min-height: 210px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.source::placeholder {
+  color: var(--text-2);
+  opacity: 1;
+}
+
+.source:hover {
+  border-color: var(--text-2);
+}
+
+.source:focus-visible {
+  border-color: var(--focus);
+  outline-offset: 0;
+}
+
+.samples {
+  margin: 10px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.sample {
+  margin: 0 -3px;
+  padding: 2px 3px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--emph);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 4px;
+}
+
+.sample:hover {
+  background: var(--surface-2);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.dose {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dose legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.seg-item {
+  position: relative;
+  display: grid;
+}
+
+.seg-item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.seg-item span {
+  display: grid;
+  place-items: center;
+  padding: 8px 6px;
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.seg-item input:hover + span {
+  color: var(--text);
+}
+
+.seg-item input:checked + span {
+  background: var(--chip);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow:
+    0 1px 2px rgb(40 25 5 / 8%),
+    0 0 0 1px var(--line);
+}
+
+.seg-item input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn:hover {
+  background: var(--surface-2);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn:disabled:hover {
+  background: var(--bg);
+}
+
+.btn-primary {
+  min-height: 50px;
+  padding: 0 32px;
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: var(--emph);
+  font-size: 14px;
+}
+
+.hint:empty {
+  display: none;
+}
+
+/* Result */
+
+.panel-result {
+  scroll-margin-top: 16px;
+}
+
+.panel-result[data-state="idle"] {
+  display: none;
+}
+
+.meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.meter-label {
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.meter-orig {
+  color: var(--text-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-value {
+  display: flex;
+  align-items: baseline;
+  margin: 6px 0 14px;
+  color: var(--emph);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-num {
+  font-size: 64px;
+}
+
+.meter-pct {
+  margin-left: 4px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+[data-state="idle"] .meter-value {
+  color: var(--idle-num);
+}
+
+/* Before anything is added the meter reads the text as it is. On a phone that is all the
+   panel shows until there is a result. */
+[data-state="raw"] .meter-value {
+  color: var(--text-2);
+}
+
+.panel-result[data-state="raw"] .result-body {
+  display: none;
+}
+
+/* The back of the packet: set off from the text above by a seam, so the table is never
+   read as part of what was flavored. */
+.label {
+  margin: 28px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px dashed var(--line-strong);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+}
+
+/* Black rules on white, as the printed table on a packet. */
+.label-table {
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid var(--text);
+  border-collapse: collapse;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.label-table caption {
+  padding: 0 0 6px;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-align: left;
+}
+
+.label-table th,
+.label-table td {
+  padding: 4px 10px;
+  border-top: 1px solid var(--text);
+  font-weight: 400;
+  text-align: left;
+}
+
+.label-table td {
+  text-align: right;
+}
+
+.label-table thead th {
+  font-weight: 700;
+}
+
+.label-lead th,
+.label-lead td {
+  border-top-width: 2px;
+  font-weight: 700;
+}
+
+.meter-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.meter-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+}
+
+.meter-note {
+  margin: 10px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.output-wrap {
+  margin-top: 20px;
+}
+
+.output {
+  min-height: 168px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.output p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.output p + p {
+  margin-top: 0.8em;
+}
+
+.output strong {
+  font-weight: 700;
+}
+
+.output .md {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.output-empty {
+  color: var(--text-2);
+}
+
+.notice {
+  margin: 12px 0 0;
+  color: var(--emph);
+  font-size: 14px;
+}
+
+/* The buttons stay at hand: while the result runs past the bottom of the screen, they
+   stick to it, and they settle under the text once it is scrolled to the end. They stick
+   inside .result-body, which starts under the meter, so they never cover the reading. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px -16px -16px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--surface);
+}
+
+.actions-main,
+.actions-more {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 8px;
+}
+
+.actions .btn {
+  flex: 1 1 auto;
+  padding: 0 12px;
+}
+
+/* Another spoonful is the button the result is for. */
+.btn-spoon {
+  flex-grow: 2;
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-spoon:hover {
+  background: var(--accent-hover);
+}
+
+.btn-spoon[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-spoon[aria-disabled="true"]:hover,
+.btn-spoon:disabled:hover {
+  background: var(--accent);
+}
+
+.btn-quiet {
+  min-height: 40px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+.btn-quiet:disabled:hover {
+  background: transparent;
+}
+
+.status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.status:empty {
+  display: none;
+}
+
+/* Footer */
+
+.site-foot {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+.site-foot p {
+  margin: 0;
+}
+
+.site-foot a {
+  margin-left: 6px;
+}
+
+.noscript {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 18px 24px;
+  color: var(--emph);
+}
+
+/* Share overlay */
+
+.share {
+  width: min(92vw, 480px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+
+.share::backdrop {
+  background: rgb(18 14 8 / 66%);
+}
+
+.share.fallback[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: rgb(18 14 8 / 66%);
+}
+
+.share.fallback .share-inner {
+  width: min(92vw, 480px);
+}
+
+.share-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 30%);
+}
+
+.share-title {
+  margin: 2px 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.share-frame {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.share-frame img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 210px);
+  -webkit-touch-callout: default;
+}
+
+@supports (height: 100dvh) {
+  .share-frame img {
+    max-height: calc(100dvh - 210px);
+  }
+}
+
+.share-tip {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+.share-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.share-actions .btn {
+  flex: 1;
+}
+
+.share-actions .btn-primary {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+/* Wider screens */
+
+@media (min-width: 560px) {
+  .controls {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .controls .btn-primary {
+    flex: 1;
+  }
+
+  .actions-main,
+  .actions-more {
+    flex: 0 0 auto;
+  }
+
+  .actions-more {
+    margin-left: auto;
+  }
+
+  .actions .btn {
+    padding: 0 18px;
+  }
+}

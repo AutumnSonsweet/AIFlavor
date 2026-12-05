@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI Flavoring</title>
+    <meta
+      name="description"
+      content="Paste something you wrote and get it back sounding like a chatbot wrote it, with a straight-faced AI score. Runs on rules in your browser; no AI model is called."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://autumnsonsweet.github.io/AIFlavor/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://autumnsonsweet.github.io/AIFlavor/" />
+    <link rel="alternate" hreflang="en" href="https://autumnsonsweet.github.io/AIFlavor/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://autumnsonsweet.github.io/AIFlavor/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Flavoring" />
+    <meta property="og:title" content="AI Flavoring" />
+    <meta property="og:description" content="Contains AI flavoring. Contains no AI." />
+    <meta property="og:url" content="https://autumnsonsweet.github.io/AIFlavor/en/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:image" content="https://autumnsonsweet.github.io/AIFlavor/og-en.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A tilted salt shaker sprinkling grains onto a line of text, next to the words AI Flavoring and &quot;Contains AI flavoring. Contains no AI.&quot;" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Flavoring" />
+    <meta name="twitter:description" content="Contains AI flavoring. Contains no AI." />
+    <meta name="twitter:image" content="https://autumnsonsweet.github.io/AIFlavor/og-en.png" />
+    <meta name="twitter:image:alt" content="A tilted salt shaker sprinkling grains onto a line of text, next to the words AI Flavoring and &quot;Contains AI flavoring. Contains no AI.&quot;" />
+    <!--aif:head-->
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-head">
+        <div class="brand">
+          <span class="mark" id="mark" aria-hidden="true"><!--aif:mark--></span>
+          <h1 class="brand-name" id="brand">AI Flavoring</h1>
+        </div>
+        <p class="tagline" id="tagline">Contains AI flavoring. Contains no AI.</p>
+        <a class="lang-switch" id="lang-switch" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+      </header>
+
+      <main class="workspace">
+        <section class="panel panel-input" aria-label="Your text">
+          <div class="field-head">
+            <label for="source" class="field-label">What you wrote</label>
+            <span class="count" id="count" aria-live="off">0 / 5000</span>
+          </div>
+          <textarea
+            id="source"
+            class="source"
+            rows="9"
+            spellcheck="false"
+            placeholder="Paste or type your ingredients here"
+          ></textarea>
+          <p class="samples" id="samples">
+            Nothing to paste? Try a <button type="button" class="sample" data-sample="sick">sick-day email</button>, <button type="button" class="sample" data-sample="apology">an apology</button>, <button type="button" class="sample" data-sample="love">a love note</button> or <button type="button" class="sample" data-sample="post">a social post</button>.
+          </p>
+
+          <div class="controls">
+            <fieldset class="dose">
+              <legend class="field-label">How much</legend>
+              <div class="seg">
+                <label class="seg-item">
+                  <input type="radio" name="dose" value="light" />
+                  <span>A pinch</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="dose" value="medium" checked />
+                  <span>A spoonful</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="dose" value="full" />
+                  <span>The whole packet</span>
+                </label>
+              </div>
+            </fieldset>
+            <button type="button" class="btn btn-primary" id="go">Season it</button>
+          </div>
+          <p class="hint" id="hint" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel panel-result" id="result" data-state="idle" aria-labelledby="meter-label">
+          <div class="meter">
+            <div class="meter-head">
+              <span class="meter-label" id="meter-label">AI content</span>
+              <span class="meter-orig" id="meter-orig"></span>
+            </div>
+            <p class="meter-value" aria-hidden="true">
+              <span class="meter-num" id="meter-num">0.0</span><span class="meter-pct">%</span>
+            </p>
+            <p class="visually-hidden" id="meter-sr" aria-live="polite"></p>
+            <div class="meter-bar" aria-hidden="true">
+              <div class="meter-fill" id="meter-fill"></div>
+            </div>
+            <p class="meter-note" id="meter-note">Nothing in the pot yet.</p>
+          </div>
+
+          <div class="result-body">
+            <div class="output-wrap">
+              <h2 class="visually-hidden">Seasoned text</h2>
+              <div class="output" id="output">
+                <p class="output-empty">The pot is still empty. Don't worry, your text is never uploaded.</p>
+              </div>
+            </div>
+            <p class="notice" id="notice" hidden></p>
+            <section class="label" id="label" aria-label="Nutrition Facts" hidden></section>
+
+            <div class="actions">
+              <div class="actions-main">
+                <button type="button" class="btn btn-spoon" id="spoon" disabled>Another spoonful</button>
+                <button type="button" class="btn" id="retry" disabled>Try again</button>
+              </div>
+              <div class="actions-more">
+                <button type="button" class="btn btn-quiet" id="copy" disabled>Copy</button>
+                <button type="button" class="btn btn-quiet" id="share" disabled>Make an image</button>
+              </div>
+              <p class="status" id="status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <p>
+          No AI runs in this tool.
+          <a href="https://github.com/AutumnSonsweet/AIFlavor" rel="noopener">GitHub</a>
+        </p>
+      </footer>
+    </div>
+
+    <dialog class="share" id="share-dialog" aria-labelledby="share-title">
+      <div class="share-inner">
+        <h2 class="share-title" id="share-title">Before and after</h2>
+        <div class="share-frame">
+          <img id="share-img" alt="Your original text and the seasoned version, one above the other" width="1080" height="1440" />
+        </div>
+        <p class="share-tip" id="share-tip">Press and hold to save it, or just send it to someone.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="share-download" hidden>Download</button>
+          <button type="button" class="btn" id="share-close">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <noscript><p class="noscript">This page needs JavaScript to season anything.</p></noscript>
+    <script type="module" src="/src/ui/main-en.ts"></script>
+  </body>
+</html>

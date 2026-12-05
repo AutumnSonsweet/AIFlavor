@@ -1,0 +1,217 @@
+/*
+ * Desktop, 960px and up. A rail on the left holds the name and the input and stays put;
+ * the result gets the rest of the screen as a tinted reading pane that runs to the edge.
+ * The rail and the type grow with the window, and the text inside the pane keeps a
+ * capped measure, centred, so a 2560px screen gets margins instead of 200-character lines.
+ * Phones and tablets keep the single column from base.css.
+ */
+
+@media (min-width: 960px) {
+  :root {
+    /* 18px at 1280, 20px at 1920, 22px from about 2350 up. */
+    --read: clamp(18px, 0.3125vw + 14px, 22px);
+    /* About 38 characters a line in Chinese, 75 in English. */
+    --measure: calc(var(--read) * 38);
+    --rail-pad: clamp(40px, 2.5vw, 64px);
+  }
+
+  :root:lang(en) {
+    --measure: calc(var(--read) * 34);
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: clamp(380px, 26vw, 600px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "hint result"
+      "head result"
+      "input result"
+      "foot result";
+    max-width: none;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .workspace {
+    display: contents;
+  }
+
+  .en-hint {
+    grid-area: hint;
+  }
+
+  .en-hint-on .en-hint {
+    margin: 24px 32px 0 var(--rail-pad);
+  }
+
+  .site-head {
+    grid-area: head;
+    margin: 0;
+    padding: 44px var(--rail-pad) 0;
+    row-gap: 10px;
+  }
+
+  .brand-name {
+    font-size: var(--fs-lg);
+  }
+
+  .tagline {
+    font-size: var(--fs-sm);
+  }
+
+  .panel-input {
+    grid-area: input;
+    align-self: start;
+    padding: 40px var(--rail-pad) 32px;
+  }
+
+  /* The box takes what the rail leaves: everything else in it, language hint
+     included, is about 500px at the narrowest rail, so the button stays on the
+     first screen down to 1280x720. */
+  .source {
+    height: clamp(160px, calc(100vh - 530px), 560px);
+    min-height: 160px;
+  }
+
+  .samples {
+    font-size: var(--fs-sm);
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .seg-item span {
+    padding-inline: 8px;
+    font-size: var(--fs-sm);
+  }
+
+  .site-foot {
+    grid-area: foot;
+    margin: 0;
+    padding: 20px var(--rail-pad) 28px;
+    border-top: 0;
+    font-size: var(--fs-xs);
+    text-align: left;
+  }
+
+  .panel-result {
+    grid-area: result;
+    padding: clamp(72px, 7vh, 120px) clamp(48px, 5vw, 128px) 80px;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface);
+    font-size: var(--read);
+  }
+
+  .panel-result[data-state="idle"] {
+    display: block;
+  }
+
+  .panel-result[data-state="raw"] .result-body {
+    display: block;
+  }
+
+  .panel-result > * {
+    max-width: var(--measure);
+    margin-inline: auto;
+  }
+
+  .meter {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "value head"
+      "value note"
+      "bar bar";
+    column-gap: 32px;
+    align-items: end;
+  }
+
+  .meter-head {
+    grid-area: head;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .meter-value {
+    grid-area: value;
+    margin: 0;
+  }
+
+  .meter-num {
+    display: inline-block;
+    /* Room for 99.9, so the label beside it does not jump while it counts. */
+    min-width: 3.5ch;
+    font-size: clamp(104px, 5.8em, 128px);
+    text-align: end;
+  }
+
+  .meter-pct {
+    font-size: clamp(32px, 1.8em, 40px);
+  }
+
+  .meter-note {
+    grid-area: note;
+    margin: 4px 0 12px;
+    font-size: var(--fs-base);
+  }
+
+  .meter-bar {
+    grid-area: bar;
+    height: 4px;
+    margin-top: 28px;
+    border-radius: 0;
+    background: var(--line);
+  }
+
+  .meter-fill {
+    border-radius: 0;
+  }
+
+  .output-wrap {
+    margin-top: 48px;
+  }
+
+  .output {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--read);
+    line-height: 1.85;
+  }
+
+  .output p + p {
+    margin-top: 1em;
+  }
+
+  .notice,
+  .status {
+    font-size: var(--fs-sm);
+  }
+
+  .actions {
+    margin: 40px auto 0;
+    padding: 14px 0 16px;
+    border-radius: 0;
+  }
+
+  .actions .btn:not(.btn-spoon, .btn-quiet) {
+    background: var(--bg);
+  }
+}
+
+@media (min-width: 960px) and (min-height: 760px) {
+  /* Tall enough to keep the input in view while a long result scrolls past. */
+  .panel-input {
+    position: sticky;
+    top: 0;
+  }
+}

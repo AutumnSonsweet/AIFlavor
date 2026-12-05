@@ -1,0 +1,38 @@
+import { createFlavor } from '../core/flavor';
+import { ingredients } from '../core/label';
+import type { Engine, Language } from '../core/types';
+import { STYLE_IDS } from './data/styles';
+import { plan, type ZhPlan } from './plan';
+import { RULES } from './rules';
+import { score, TELLS } from './score';
+import { countHan, hasHan, PROTECT_SOURCE, splitSentences } from './segment';
+
+export { MAX_CHARS, prepare } from '../core/doc';
+export { fnv1a, seedFor } from '../core/rng';
+export type { Dose, FlavorOptions, FlavorResult, RuleHit } from '../core/types';
+export { DOSES, isDose } from '../core/types';
+export { STYLE_IDS } from './data/styles';
+export { MAX_SCORE, score } from './score';
+export { hasHan } from './segment';
+
+export const ZH: Language<ZhPlan> = {
+  protect: PROTECT_SOURCE,
+  split: splitSentences,
+  styles: STYLE_IDS,
+  plan,
+  rules: RULES,
+  score,
+};
+
+/**
+ * Turn Chinese writing into something that reads like a chatbot wrote it.
+ * Pure and deterministic: same text, dose and seed give the same result.
+ */
+export const flavor = createFlavor(ZH);
+
+export const engine: Engine = {
+  flavor,
+  score,
+  detect: hasHan,
+  ingredients: (before, after) => ingredients(TELLS, countHan, before, after),
+};

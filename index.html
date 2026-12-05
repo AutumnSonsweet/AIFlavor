@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI 味精</title>
+    <meta
+      name="description"
+      content="把你亲手写的中文加工成满是 AI 腔的文字，再附上一个一本正经的 AI 浓度读数。纯规则，不联网，运行时不调用 AI。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://autumnsonsweet.github.io/AIFlavor/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://autumnsonsweet.github.io/AIFlavor/" />
+    <link rel="alternate" hreflang="en" href="https://autumnsonsweet.github.io/AIFlavor/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://autumnsonsweet.github.io/AIFlavor/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI 味精" />
+    <meta property="og:title" content="AI 味精" />
+    <meta property="og:description" content="本品含人工智能香精，不含人工智能。" />
+    <meta property="og:url" content="https://autumnsonsweet.github.io/AIFlavor/" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://autumnsonsweet.github.io/AIFlavor/og-zh.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="一只歪着的调料瓶往一行字上撒味精，旁边写着 AI 味精和“本品含人工智能香精，不含人工智能。”" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 味精" />
+    <meta name="twitter:description" content="本品含人工智能香精，不含人工智能。" />
+    <meta name="twitter:image" content="https://autumnsonsweet.github.io/AIFlavor/og-zh.png" />
+    <meta name="twitter:image:alt" content="一只歪着的调料瓶往一行字上撒味精，旁边写着 AI 味精和“本品含人工智能香精，不含人工智能。”" />
+    <!--aif:head-->
+  </head>
+  <body>
+    <div class="page">
+      <div class="en-hint" id="en-hint" lang="en">
+        <p>Can't read Chinese? <a href="en/" hreflang="en">There's an English version.</a></p>
+        <button type="button" class="en-hint-close" aria-label="Dismiss">×</button>
+      </div>
+
+      <header class="site-head">
+        <div class="brand">
+          <span class="mark" id="mark" aria-hidden="true"><!--aif:mark--></span>
+          <h1 class="brand-name" id="brand">AI 味精</h1>
+        </div>
+        <p class="tagline" id="tagline">本品含人工智能香精，不含人工智能。</p>
+        <a class="lang-switch" id="lang-switch" href="en/" hreflang="en" lang="en">English</a>
+      </header>
+
+      <main class="workspace">
+        <section class="panel panel-input" aria-label="原文">
+          <div class="field-head">
+            <label for="source" class="field-label">你写的</label>
+            <span class="count" id="count" aria-live="off">0 / 5000</span>
+          </div>
+          <textarea
+            id="source"
+            class="source"
+            rows="9"
+            spellcheck="false"
+            placeholder="在这里粘贴或输入原料"
+          ></textarea>
+          <p class="samples" id="samples">
+            没东西可粘？试试<button type="button" class="sample" data-sample="leave">请假条</button>、<button type="button" class="sample" data-sample="apology">检讨书</button>、<button type="button" class="sample" data-sample="love">情书</button>，或者<button type="button" class="sample" data-sample="moments">朋友圈</button>。
+          </p>
+
+          <div class="controls">
+            <fieldset class="dose">
+              <legend class="field-label">用量</legend>
+              <div class="seg">
+                <label class="seg-item">
+                  <input type="radio" name="dose" value="light" />
+                  <span>少许</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="dose" value="medium" checked />
+                  <span>适量</span>
+                </label>
+                <label class="seg-item">
+                  <input type="radio" name="dose" value="full" />
+                  <span>一整包</span>
+                </label>
+              </div>
+            </fieldset>
+            <button type="button" class="btn btn-primary" id="go">加味精</button>
+          </div>
+          <p class="hint" id="hint" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel panel-result" id="result" data-state="idle" aria-labelledby="meter-label">
+          <div class="meter">
+            <div class="meter-head">
+              <span class="meter-label" id="meter-label">AI 浓度</span>
+              <span class="meter-orig" id="meter-orig"></span>
+            </div>
+            <p class="meter-value" aria-hidden="true">
+              <span class="meter-num" id="meter-num">0.0</span><span class="meter-pct">%</span>
+            </p>
+            <p class="visually-hidden" id="meter-sr" aria-live="polite"></p>
+            <div class="meter-bar" aria-hidden="true">
+              <div class="meter-fill" id="meter-fill"></div>
+            </div>
+            <p class="meter-note" id="meter-note">还没开始腌。</p>
+          </div>
+
+          <div class="result-body">
+            <div class="output-wrap">
+              <h2 class="visually-hidden">加味精后的文字</h2>
+              <div class="output" id="output">
+                <p class="output-empty">锅还空着。请放心，文字不会上传。</p>
+              </div>
+            </div>
+            <p class="notice" id="notice" hidden></p>
+            <section class="label" id="label" aria-label="营养成分表" hidden></section>
+
+            <div class="actions">
+              <div class="actions-main">
+                <button type="button" class="btn btn-spoon" id="spoon" disabled>再来一勺</button>
+                <button type="button" class="btn" id="retry" disabled>重试</button>
+              </div>
+              <div class="actions-more">
+                <button type="button" class="btn btn-quiet" id="copy" disabled>复制</button>
+                <button type="button" class="btn btn-quiet" id="share" disabled>生成对比图</button>
+              </div>
+              <p class="status" id="status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <p>
+          本工具运行时不调用任何 AI。
+          <a href="https://github.com/AutumnSonsweet/AIFlavor" rel="noopener">GitHub</a>
+        </p>
+      </footer>
+    </div>
+
+    <dialog class="share" id="share-dialog" aria-labelledby="share-title">
+      <div class="share-inner">
+        <h2 class="share-title" id="share-title">对比图</h2>
+        <div class="share-frame">
+          <img id="share-img" alt="原文和加味精后的对比图" width="1080" height="1440" />
+        </div>
+        <p class="share-tip" id="share-tip">长按图片保存，或者直接转发给朋友。</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="share-download" hidden>下载</button>
+          <button type="button" class="btn" id="share-close">关闭</button>
+        </div>
+      </div>
+    </dialog>
+
+    <noscript><p class="noscript">这个页面要开着 JavaScript 才能加味精。</p></noscript>
+    <script type="module" src="/src/ui/main-zh.ts"></script>
+  </body>
+</html>
